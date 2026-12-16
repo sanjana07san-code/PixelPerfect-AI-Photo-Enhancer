@@ -1,0 +1,56 @@
+# Python environments
+.venv/
+.venv311/
+venv/
+backend/venv/
+backend/__pycache__/
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated images and uploads
+backend/enhanced/
+backend/uploads/
+backend/*_test.png
+backend/*_test.jpg
+
+# Model checkpoints (download separately)
+*.pth
+*.onnx
+*.pb
+*.safetensors
+
+# Temporary files and logs
+*.log
+*.tmp
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Old backup files
+backend/*_backup*.py
+backend/*_before_*.py
+
+# Empty accidental root lockfile
+/package-lock.json
+
+# Old backend test scripts
+backend/test_*.py
+
+# Old frontend backup
+frontend/src/App_before_highres.jsx
+
+# SwinIR sample datasets
+backend/third_party/SwinIR/testsets/

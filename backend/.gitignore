@@ -1,0 +1,15 @@
+﻿# Secrets
+.env
+.env.*
+!.env.example
+
+# Python environments
+venv/
+hf_venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Generated files
+enhanced/
+uploads/
