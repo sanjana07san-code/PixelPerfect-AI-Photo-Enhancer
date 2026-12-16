@@ -219,8 +219,4 @@ The local backend address `127.0.0.1` refers to the computer running the backend
 - Processing time depends on image size and computer performance.
 - Model checkpoint files are excluded from GitHub.
 - No paid AI API is required.
-
-## Author
-
-Developed as a personal AI and software development project.
-'@ | Set-Content -Path .\README.md -Encoding UTF8
+  
