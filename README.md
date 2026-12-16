@@ -1,4 +1,4 @@
-@'
+
 # PixelPerfect AI Photo Enhancer
 
 A local AI-powered photo enhancement application built with React, Vite, Flask, Python, and deep-learning image enhancement models.
