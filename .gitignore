@@ -51,6 +51,16 @@ backend/test_*.py
 
 # Old frontend backup
 frontend/src/App_before_highres.jsx
+# Local test environments
+.venv-openvino-test/
 
-# SwinIR sample datasets
+# Local user data and generated test images
+PixelPerfectData/
+test_images/
+test_outputs/
+
+# Backup files
+*.bak
+
+# Downloaded third-party test data
 backend/third_party/SwinIR/testsets/

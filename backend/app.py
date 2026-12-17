@@ -21,13 +21,10 @@ tempfile.tempdir = str(TEMP_DIR)
 from enhancer import (
     enhance_image,
     REALESRGAN_PATH,
-    SWINIR_PATH,
     MAX_IMAGE_PIXELS,
     MAX_OUTPUT_PIXELS,
-    MAX_SWINIR_INPUT_PIXELS,
     FAST_SCALE,
     QUALITY_SCALE,
-    SWINIR_SCALE,
 )
 
 app = Flask(__name__)
@@ -126,11 +123,7 @@ def validate_image(path):
 @app.get("/api/health")
 def health():
     realesrgan_available = REALESRGAN_PATH.exists()
-    swinir_available = SWINIR_PATH.exists()
-
-    any_engine_available = (
-        realesrgan_available or swinir_available
-    )
+    any_engine_available = realesrgan_available
 
     return jsonify({
         "service": "PixelPerfect AI Photo Enhancer",
@@ -150,14 +143,6 @@ def health():
                 "maximum_scale": QUALITY_SCALE,
                 "maximum_input_pixels": MAX_IMAGE_PIXELS,
                 "maximum_output_pixels": MAX_OUTPUT_PIXELS,
-            },
-            "swinir": {
-                "name": "SwinIR Real-World x4",
-                "available": swinir_available,
-                "scale": SWINIR_SCALE,
-                "maximum_input_pixels": MAX_SWINIR_INPUT_PIXELS,
-                "maximum_output_pixels": MAX_OUTPUT_PIXELS,
-                "note": "SwinIR uses native 4x processing in both modes.",
             },
         },
 
@@ -223,8 +208,8 @@ def enhance():
 
         engine = request.form.get("engine", "realesrgan").strip().lower()
 
-        if engine not in {"realesrgan", "swinir"}:
-            return jsonify({"error": "Invalid enhancement engine."}), 400
+        if engine != "realesrgan":
+            return jsonify({"error": "Only Real-ESRGAN is supported."}), 400
 
         face_restore = request.form.get(
             "face_restore", "false"
@@ -235,10 +220,6 @@ def enhance():
                 "error": "Real-ESRGAN model file is missing."
             }), 503
 
-        if engine == "swinir" and not SWINIR_PATH.exists():
-            return jsonify({
-                "error": "SwinIR model file is missing."
-            }), 503
 
         uid = uuid.uuid4().hex
 
@@ -250,21 +231,8 @@ def enhance():
         width, height = validate_image(input_path)
         pixels = width * height
 
-        requested_scale = (
-            SWINIR_SCALE
-            if engine == "swinir"
-            else FAST_SCALE if mode == "fast" else QUALITY_SCALE
-        )
+        requested_scale = FAST_SCALE if mode == "fast" else QUALITY_SCALE
 
-        if engine == "swinir" and pixels > MAX_SWINIR_INPUT_PIXELS:
-            return jsonify({
-                "error": (
-                    f"SwinIR supports up to "
-                    f"{MAX_SWINIR_INPUT_PIXELS / 1_000_000:.1f} MP "
-                    "on this CPU configuration. Select Real-ESRGAN "
-                    "for larger images."
-                )
-            }), 400
 
         if pixels * requested_scale ** 2 > MAX_OUTPUT_PIXELS:
             max_input = MAX_OUTPUT_PIXELS / (requested_scale ** 2)
@@ -382,11 +350,9 @@ if __name__ == "__main__":
     print(f"Maximum output: {MAX_OUTPUT_PIXELS / 1_000_000:.0f} MP")
     print(f"Maximum upload: {MAX_UPLOAD_MB} MB")
     print(f"Real-ESRGAN available: {REALESRGAN_PATH.exists()}")
-    print(f"SwinIR available: {SWINIR_PATH.exists()}")
     print("Face clarity: OpenCV")
     print("Standard Real-ESRGAN: 2x")
     print("Maximum Real-ESRGAN: 4x")
-    print("SwinIR: native 4x")
     print("Backend: http://127.0.0.1:5000")
     print("Health: http://127.0.0.1:5000/api/health")
     print("=" * 58)
