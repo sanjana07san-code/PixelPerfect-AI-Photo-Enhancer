@@ -9,7 +9,7 @@ from flask import Flask, jsonify, request, send_file
 from flask_cors import CORS
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-DATA_DIR = Path(r"F:\PixelPerfectData")
+DATA_DIR = Path(__file__).resolve().parent.parent / "PixelPerfectData"
 TEMP_DIR = DATA_DIR / "temp"
 
 TEMP_DIR.mkdir(parents=True, exist_ok=True)
